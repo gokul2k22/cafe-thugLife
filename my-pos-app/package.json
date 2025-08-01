@@ -1,0 +1,77 @@
+{
+  "name": "my-pos-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A standalone Point of Sale (POS) application built with React and Electron.",
+  "author": "gokuldhana2000@gmail.com",
+  "homepage": "./",
+  "main": "main.js",
+  "dependencies": {
+    "axios": "^1.10.0",
+    "bootstrap": "^5.3.7",
+    "date-fns": "^4.1.0",
+    "file-saver": "^2.0.5",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.5.23",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.3",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^37.2.4",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1",
+    "wait-on": "^7.2.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "electron-dev": "concurrently \"npm run start\" \"wait-on http://localhost:3000 && electron .\"",
+    "package": "npm run build && electron-builder build --win --publish never"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.branddotdev.pos",
+    "productName": "My POS App",
+    "directories": {
+      "output": "dist",
+      "buildResources": "buildResources"
+    },
+    "files": [
+      "build/**/*",
+      "main.js",
+      "preloader.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "buildResources/icon.ico"
+    }
+  }
+}
